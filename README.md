@@ -6,6 +6,8 @@ Webseiten mit der WebView2-Technik von Windows an. Das Programm selbst ist
 rund 7 MB groß; Sicherheitsupdates der Browser-Engine kommen automatisch über
 Windows.
 
+![SurfWolf74 Version 6](screenshot-surfwolf74.jpg)
+
 > [!NOTE]
 > **Version 6 ist ein Neuanfang.** Die bisherige Python-Version (bis 5.6,
 > PyQt6/QtWebEngine) liegt weiter im Repository und bleibt die Version für
@@ -136,7 +138,7 @@ Danach ist „SurfWolf74" im Anwendungsmenü und über den Befehl `surfwolf74`
 verfügbar. Die Nutzerdaten der Python-Version liegen im Programmordner oder,
 wenn dieser nicht beschreibbar ist, unter `~/.config/surfwolf74`.
 
-![SurfWolf74 Version 5 (Python)](screenshot-surfwolf74.jpg)
+![SurfWolf74 Version 5 (Python)](screenshot-surfwolf74-darkmode.jpg)
 
 ### Linux-Kiosk-Appliance (optional)
 
