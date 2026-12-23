@@ -1,0 +1,94 @@
+/* Zentrale Gestaltungswerte. Jede Farbwelt ist nur ein Farbton (--h); alle
+   Akzentfarben leiten sich daraus ab. Flaechen sind einfarbig, der Glas-Eindruck
+   entsteht durch Transparenz und Weichzeichnung, nicht durch Verlaeufe. */
+:root {
+  --h: 36;
+  --s: 88%;
+
+  --tabstrip-height: 44px;
+  --toolbar-height: 52px;
+  --bookmarks-height: 36px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-s: 8px;
+  --radius-m: 12px;
+  --radius-l: 20px;
+  --radius-pill: 999px;
+
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+  --size-s: 12px;
+  --size-m: 13px;
+  --size-l: 15px;
+  --size-input: 16px;
+  --size-title: 22px;
+
+  --ease-morph: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 140ms;
+  --medium: 280ms;
+  --slow: 520ms;
+  --glass-blur: blur(22px) saturate(170%);
+}
+
+[data-accent="ozean"] { --h: 205; }
+[data-accent="wald"] { --h: 140; --s: 62%; }
+[data-accent="beere"] { --h: 330; --s: 78%; }
+[data-accent="koralle"] { --h: 12; }
+[data-accent="flieder"] { --h: 265; --s: 80%; }
+[data-accent="mint"] { --h: 168; --s: 70%; }
+[data-accent="graphit"] { --h: 215; --s: 14%; }
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --base: hsl(var(--h) 22% 8%);
+  --glass: hsl(var(--h) 18% 16% / 0.58);
+  --glass-strong: hsl(var(--h) 18% 14% / 0.82);
+  --glass-hover: hsl(var(--h) 30% 80% / 0.12);
+  --field: hsl(var(--h) 20% 6% / 0.55);
+  --edge: hsl(0 0% 100% / 0.11);
+  --edge-strong: hsl(0 0% 100% / 0.22);
+  --text: hsl(var(--h) 20% 95%);
+  --text-muted: hsl(var(--h) 12% 72%);
+  --accent: hsl(var(--h) var(--s) 62%);
+  --accent-soft: hsl(var(--h) var(--s) 62% / 0.2);
+  --on-accent: hsl(var(--h) 40% 8%);
+  --blob-1: hsl(var(--h) var(--s) 52% / 0.55);
+  --blob-2: hsl(calc(var(--h) + 48) var(--s) 48% / 0.4);
+  --blob-3: hsl(calc(var(--h) - 60) var(--s) 50% / 0.38);
+  --danger: hsl(4 86% 68%);
+  --danger-soft: hsl(4 70% 40% / 0.35);
+  --warn-bg: hsl(36 96% 78%);
+  --warn-text: hsl(30 80% 12%);
+  --shadow: hsl(var(--h) 40% 2% / 0.55);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --base: hsl(var(--h) 34% 93%);
+  --glass: hsl(0 0% 100% / 0.56);
+  --glass-strong: hsl(0 0% 100% / 0.84);
+  --glass-hover: hsl(var(--h) 40% 30% / 0.1);
+  --field: hsl(0 0% 100% / 0.72);
+  --edge: hsl(var(--h) 30% 20% / 0.14);
+  --edge-strong: hsl(var(--h) 30% 20% / 0.3);
+  --text: hsl(var(--h) 30% 12%);
+  --text-muted: hsl(var(--h) 14% 32%);
+  --accent: hsl(var(--h) var(--s) 34%);
+  --accent-soft: hsl(var(--h) var(--s) 40% / 0.16);
+  --on-accent: hsl(0 0% 100%);
+  --blob-1: hsl(var(--h) var(--s) 62% / 0.5);
+  --blob-2: hsl(calc(var(--h) + 48) var(--s) 64% / 0.42);
+  --blob-3: hsl(calc(var(--h) - 60) var(--s) 66% / 0.4);
+  --danger: hsl(4 74% 40%);
+  --danger-soft: hsl(4 80% 60% / 0.2);
+  --warn-bg: hsl(36 96% 78%);
+  --warn-text: hsl(30 80% 12%);
+  --shadow: hsl(var(--h) 30% 20% / 0.22);
+}

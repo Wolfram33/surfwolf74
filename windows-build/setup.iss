@@ -39,9 +39,17 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
+[InstallDelete]
+; Reste der frueheren Python-Version (bis 5.x) entfernen, die im selben Ordner
+; installiert war. Nutzerdaten (JSON-Dateien) bleiben unangetastet.
+Type: files; Name: "{app}\*.dll"
+Type: files; Name: "{app}\*.pyd"
+Type: filesandordirs; Name: "{app}\PyQt6"
+
 [Files]
-; Gesamten Nuitka-Standalone-Ordner uebernehmen
-Source: "..\surfwolf74.dist\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
+; Ab Version 6 besteht das Programm aus einer einzigen Datei (Rust/Tauri).
+Source: "..\surfwolf-tauri\target\release\surfwolf74.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\SurfWolf74"; Filename: "{app}\{#MyAppExeName}"

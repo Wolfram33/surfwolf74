@@ -1,0 +1,36 @@
+[package]
+name = "surfwolf74"
+version = "6.0.0"
+edition = "2021"
+description = "SurfWolf74 - schlanker Browser auf Basis der System-WebView"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# "unstable": mehrere WebViews (Tabs) in einem Fenster.
+# "custom-protocol": Oberflaeche wird fest eingebettet, kein Dev-Server noetig.
+# "devtools": Entwicklerwerkzeuge (F12) auch im Release-Build.
+tauri = { version = "2.13", features = ["unstable", "custom-protocol", "devtools"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+idna = "1"
+unicode-script = "0.5"
+unicode-general-category = "1"
+flate2 = "1"
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_SystemInformation",
+    "Win32_UI_Input_KeyboardAndMouse",
+] }
+windows-core = "0.62"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

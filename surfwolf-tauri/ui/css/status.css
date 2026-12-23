@@ -1,0 +1,61 @@
+/* Statusleiste am unteren Fensterrand (eigener Bereich unter der Webseite).
+   Die Hoehe muss zu STATUS_HEIGHT in src/layout.rs passen. */
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--base);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: var(--size-s);
+  user-select: none;
+}
+
+.status {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-3);
+  border-top: 1px solid var(--edge);
+  background: var(--glass);
+}
+
+.status-text {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+
+.status-text--warn {
+  color: var(--warn-text);
+  background: var(--warn-bg);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-s);
+  font-weight: 700;
+}
+
+.status-badges {
+  flex: none;
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status-badges li {
+  padding: 1px var(--space-2);
+  border: 1px solid var(--edge-strong);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.status-badges .badge--accent { border-color: var(--accent); color: var(--accent); }
+.status-badges .badge--danger { border-color: var(--danger); color: var(--danger); }

@@ -1,79 +1,53 @@
 # SurfWolf74
 
-Ein moderner, datensparsamer Webbrowser auf Basis von PyQt6 und Chromium
-(QtWebEngine). Läuft unter **Windows und Linux** (Debian/Ubuntu).
+Ein schlanker, datensparsamer Webbrowser für Windows. Ab Version 6 ist
+SurfWolf74 in Rust geschrieben ([Tauri](https://tauri.app/)) und zeigt
+Webseiten mit der WebView2-Technik von Windows an. Das Programm selbst ist
+rund 7 MB groß; Sicherheitsupdates der Browser-Engine kommen automatisch über
+Windows.
+
+> [!NOTE]
+> **Version 6 ist ein Neuanfang.** Die bisherige Python-Version (bis 5.6,
+> PyQt6/QtWebEngine) liegt weiter im Repository und bleibt die Version für
+> **Linux** – siehe [Python-Version für Linux](#python-version-für-linux).
 
 ## ⬇️ Download für Windows
 
-**[▶ SurfWolf74-Setup.exe herunterladen](https://github.com/Wolfram33/surfwolf74/releases/download/latest-dev/SurfWolf74-Setup.exe)** — installieren und starten, **kein Python nötig**.
+**[▶ SurfWolf74-Setup.exe herunterladen](https://github.com/Wolfram33/surfwolf74/releases/download/latest-dev/SurfWolf74-Setup.exe)** — installieren und starten.
 
 Alternativ ohne Installation: **[Portable-ZIP](https://github.com/Wolfram33/surfwolf74/releases/download/latest-dev/SurfWolf74-portable.zip)** (entpacken, `surfwolf74.exe` starten).
 
 > Der Download wird bei jeder Änderung automatisch neu gebaut (GitHub Actions).
 > Alle Versionen: **[Releases](https://github.com/Wolfram33/surfwolf74/releases)**.
 
-> [!IMPORTANT]
-> **Videowiedergabe unter Windows:** Aus Lizenzgründen spielt die Windows-Version
-> **keine reinen H.264-Videos** ab – das betrifft vor allem **x.com / Twitter**.
-> YouTube und die meisten anderen Seiten (VP9) laufen normal.
-> Für H.264-Seiten den Button **„🌐 Extern" (Strg+E)** nutzen: Er öffnet die
-> aktuelle Seite im System-Browser (Chrome/Edge), der H.264 kann.
-> Die **Linux-Version** spielt H.264 (und damit x.com) dagegen **nativ** ab.
+**Voraussetzung:** Windows 10 oder 11 mit der WebView2-Laufzeit. Unter
+Windows 11 ist sie vorinstalliert, unter Windows 10 kommt sie über Windows
+Update (sonst: [Download bei Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/)).
 
-![SurfWolf74](screenshot-surfwolf74.jpg)
+## Funktionen
 
-## Features
+- **Tabs** – per Ziehen umsortieren, duplizieren, geschlossene Tabs wiederherstellen
+- **Videos inklusive H.264** – x.com / Twitter und andere Seiten spielen direkt im Browser
+- **Favoriten** – Leiste und Verwaltung mit Ordnern, Suche, Sortieren und
+  Verschieben per Ziehen; Import und Export im Format von Chrome, Edge und
+  Firefox (HTML) sowie Import der Firefox-Sicherung (JSON)
+- **Seite als Favorit ablegen** – das Schloss-Symbol der Adressleiste auf die
+  Favoritenleiste oder einen Ordner ziehen
+- **Website-Sperrliste** – gesperrte Websites werden nie geladen, auch nicht
+  als Teil anderer Seiten
+- **Normaler und strikter Schutz** – strikt bedeutet: privates Profil ohne
+  bleibende Cookies, blockierte Werbe- und Tracking-Dienste, vereinheitlichte
+  Gerätemerkmale (Anti-Fingerprinting)
+- **Schutz vor gefälschten Adressen** (Homograph-Angriffe)
+- **„Nicht verfolgen" (DNT) und Global Privacy Control** bei jedem Seitenaufruf
+- JavaScript zur Laufzeit ein- und ausschalten
+- Helles und dunkles Design, acht Farbwelten, Webseiten-Farben invertieren
+- Anpassbare Startseite, Zoom, Vollbild, Drucken, Quelltext anzeigen,
+  Entwicklerwerkzeuge
+- Statusleiste mit Linkziel und aktiven Einstellungen
+- Aktuelle Seite im Standardbrowser öffnen (Strg+E)
 
-- Tab-basiertes Browsing
-- Lesezeichen-Verwaltung (mit Drag & Drop)
-- Website-Blocker
-- Dark Mode und individuelle Farbthemen
-- Website-Farben invertieren (Invert-Modus)
-- JavaScript zur Laufzeit aktivieren/deaktivieren
-- Normaler und strikter Sicherheitsmodus (Privacy-Header, Anti-Fingerprinting)
-- Anpassbare Startseite
-- Verschiebbare Toolbars (Position wird gemerkt)
-- Aktuelle Seite im System-Browser öffnen (Strg+E)
-
-## Voraussetzungen
-
-- Python 3.10+
-- PyQt6
-- PyQt6-WebEngine
-
-## Installation und Start
-
-### Aus dem Quellcode (Windows & Linux)
-
-```bash
-pip install PyQt6 PyQt6-WebEngine
-python surfwolf74.py
-```
-
-### Linux: natives Paket (Debian/Ubuntu)
-
-Im Verzeichnis [`linux-kiosk/`](linux-kiosk/) liegt ein nativer `.deb`-Installer.
-Er nutzt Debians **System-QtWebEngine** und installiert alle Abhängigkeiten
-automatisch:
-
-```bash
-sh linux-kiosk/debian-package/build.sh                  # erzeugt surfwolf74_<version>_all.deb
-sudo apt install ./linux-kiosk/surfwolf74_<version>_all.deb
-```
-
-Danach ist „SurfWolf74" im Anwendungsmenü und über den Befehl `surfwolf74`
-verfügbar.
-
-## Videowiedergabe / Codecs (wichtig)
-
-QtWebEngine spielt MP4/H.264-Videos nur mit proprietären Codecs ab.
-
-- **Windows / pip-Wheels:** ohne H.264 gebaut. Seiten, die ausschließlich
-  H.264 streamen (z. B. x.com), spielen **nicht im Browser** – dafür gibt es
-  den Button **„🌐 Extern" (Strg+E)**, der die Seite im System-Browser öffnet.
-  YouTube u. a. (VP9) funktionieren normal.
-- **Linux (Debian/Ubuntu, System-Paket):** `python3-pyqt6.qtwebengine` ist
-  **mit** H.264/AAC gebaut – dort spielt auch x.com direkt im Browser.
+Die Tastenkürzel stehen im Browser unter **Menü → Tastaturkürzel**.
 
 ## Schutz vor gefälschten Adressen (Homograph-Angriffe)
 
@@ -83,7 +57,7 @@ Schriften nachgebaut sind, z. B. `amαzon.com` mit griechischem Alpha oder
 
 - zeigt sie in Adress- und Statusleiste als **Punycode** (`xn--…`), also so,
   wie der Server wirklich heißt,
-- blendet neben der Adressleiste den Knopf **„⚠ Gefälschte Adresse?"** mit
+- blendet in der Adressleiste den Hinweis **„Gefälschte Adresse?"** mit
   Erklärung ein,
 - fragt nach, bevor eine eingetippte oder eingefügte verdächtige Adresse
   geöffnet wird,
@@ -97,52 +71,78 @@ Sonderzeichen (z. B. punktloses `ı`).
 
 ## Speicherort der Nutzerdaten
 
-Lesezeichen (`bookmarks.json`), Einstellungen (`config.json`) und die
-Sperrliste (`blocked_sites.json`) liegen im Programmordner, solange dieser
-beschreibbar ist (Start aus dem Quellcode, portable Kopie). Bei einer
-Installation unter `C:\Program Files` fehlen dort die Schreibrechte; dann
-nutzt SurfWolf74 automatisch `%APPDATA%\SurfWolf74` (Linux:
-`~/.config/surfwolf74`) und kopiert die mitgelieferten Startdateien beim
-ersten Start dorthin. Diese Dateien überstehen ein Update des Installers.
+| Was | Wo |
+|-----|----|
+| Einstellungen, Favoriten, Sperrliste | `%APPDATA%\de.surfwolf74.browser` |
+| Sicherungen der Favoriten | `%APPDATA%\de.surfwolf74.browser\sicherungen` |
+| Browser-Profil (Cookies, Cache) und Protokolle | `%LOCALAPPDATA%\de.surfwolf74.browser` |
 
-## Flackern bei Live-Seiten (Grafik-Backend)
+Die Daten überstehen ein Update. Der Browser räumt selbst auf: Protokolle
+werden nach 30 Tagen gelöscht; von den Favoriten entsteht an jedem Tag mit
+Änderungen eine Sicherung, die nach 90 Tagen gelöscht wird (die 10 neuesten
+bleiben immer erhalten).
 
-Seiten, die sich per Polling ständig aktualisieren (Dashboards, Live-Ticker,
-Chats), können unter Windows flackern. Ursache ist die Kombination aus Qts
-Direct3D-11-Anzeige und Chromiums eigenem Renderer, die auf manchen
-Grafiktreibern nicht sauber synchronisieren. SurfWolf74 stellt Qt deshalb
-standardmäßig auf OpenGL um – Qts offizieller Rückfall für solche Fälle.
+**Umstieg von Version 5:** Beim ersten Start übernimmt Version 6 die
+Lesezeichen der Python-Version, wenn sie neben der EXE oder unter
+`%APPDATA%\SurfWolf74` liegen. Andernfalls lassen sie sich in der
+Favoritenverwaltung über **Importieren** einlesen (`bookmarks.json`).
+Einstellungen und Sperrliste werden nicht übernommen.
 
-Umschaltbar in `config.json` über den Schlüssel `render_backend`:
+## Aus dem Quellcode bauen (Windows)
 
-| Wert | Bedeutung |
-|------|-----------|
-| `opengl` (Standard) | Qt zeichnet über OpenGL – meist flackerfrei |
-| `d3d11` | Qt-Standard unter Windows erzwingen (zum Vergleich) |
-| `auto` | Nichts setzen, Qt entscheidet selbst |
+Voraussetzungen: [Rust](https://rustup.rs/) (stabile Version) und die
+Microsoft C++ Build Tools.
 
-Die Änderung wirkt erst nach einem Neustart. Zum schnellen Ausprobieren
-ohne Datei-Änderung geht auch die Umgebungsvariable `QSG_RHI_BACKEND`
-(z. B. `QSG_RHI_BACKEND=d3d11`), sie hat Vorrang vor der Konfiguration.
-Unter Linux ist die Einstellung wirkungslos (dort ist OpenGL ohnehin Standard).
+```powershell
+cd surfwolf-tauri
+cargo test
+cargo build --release
+```
 
-Zusätzlich wird der Invert-Modus („🌗 Farben") als Profil-Skript vor dem
-ersten Zeichnen jeder Seite eingefügt; die helle Seite blitzt beim Navigieren
-nicht mehr kurz auf.
+Das Ergebnis ist `surfwolf-tauri\target\release\surfwolf74.exe`. Der Installer
+entsteht mit Inno Setup aus [`windows-build/setup.iss`](windows-build/setup.iss);
+den genauen Ablauf zeigt [`windows-build/README.md`](windows-build/README.md).
 
-## Build / Distribution
+Aufbau des Quellcodes:
 
-- **Windows:** Kompilieren mit [Nuitka](https://nuitka.net/) – der genaue
-  Befehl steht in [`kombilieren.txt`](kombilieren.txt). Der Windows-Installer
-  wird anschließend mit Inno Setup gepackt.
-- **Linux:** siehe `.deb`-Installer oben.
+| Ordner | Inhalt |
+|--------|--------|
+| `surfwolf-tauri/src/` | Browserkern in Rust: Tabs, Favoriten, Sperrliste, Homograph-Schutz, WebView2-Anbindung |
+| `surfwolf-tauri/ui/` | Oberfläche in HTML, CSS und JavaScript (ohne Frameworks, ohne externe Ressourcen) |
 
-## Linux-Kiosk-Appliance (optional)
+## Python-Version für Linux
 
-[`linux-kiosk/`](linux-kiosk/) enthält außerdem die Bausteine, um einen PC
-direkt in SurfWolf74 booten zu lassen (Vollbild, kein Desktop) – inklusive
-`kiosk.py` (Vollbild-Start ohne Änderung am Browser) und Autostart-Skripten.
-Details in [`linux-kiosk/README.md`](linux-kiosk/README.md).
+Die bisherige Python-Version (5.6, [`surfwolf74.py`](surfwolf74.py)) wird
+für Windows nicht mehr gebaut, läuft aber weiterhin unter Linux
+(Debian/Ubuntu) und spielt dort H.264 nativ ab. Version 6 ist bisher nur
+unter Windows getestet.
+
+Start aus dem Quellcode (Python 3.10+):
+
+```bash
+pip install PyQt6 PyQt6-WebEngine
+python surfwolf74.py
+```
+
+Natives Paket für Debian/Ubuntu – es nutzt Debians System-QtWebEngine und
+installiert alle Abhängigkeiten automatisch:
+
+```bash
+sh linux-kiosk/debian-package/build.sh                  # erzeugt surfwolf74_<version>_all.deb
+sudo apt install ./linux-kiosk/surfwolf74_<version>_all.deb
+```
+
+Danach ist „SurfWolf74" im Anwendungsmenü und über den Befehl `surfwolf74`
+verfügbar. Die Nutzerdaten der Python-Version liegen im Programmordner oder,
+wenn dieser nicht beschreibbar ist, unter `~/.config/surfwolf74`.
+
+![SurfWolf74 Version 5 (Python)](screenshot-surfwolf74.jpg)
+
+### Linux-Kiosk-Appliance (optional)
+
+[`linux-kiosk/`](linux-kiosk/) enthält die Bausteine, um einen PC direkt in
+SurfWolf74 booten zu lassen (Vollbild, kein Desktop) – inklusive `kiosk.py`
+und Autostart-Skripten. Details in [`linux-kiosk/README.md`](linux-kiosk/README.md).
 
 ## Lizenz
 

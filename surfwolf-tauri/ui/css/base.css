@@ -1,0 +1,243 @@
+/* Grundlagen: Hintergrund mit wandernden Farbflaechen, Glas, Knoepfe, Felder. */
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--base);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--size-m);
+  user-select: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+[hidden] { display: none !important; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Hintergrund: drei weiche Farbflaechen, die ihre Form wandeln ---------- */
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora span {
+  position: absolute;
+  width: 340px;
+  height: 260px;
+  filter: blur(46px);
+  border-radius: 58% 42% 36% 64% / 55% 38% 62% 45%;
+  animation: blob-morph 19s ease-in-out infinite alternate, blob-drift 31s ease-in-out infinite alternate;
+  /* Bewegung nur, solange die Maus in der Oberflaeche ist: spart sonst Rechenzeit. */
+  animation-play-state: paused;
+}
+
+body:hover .aurora span,
+body.panel-open .aurora span { animation-play-state: running; }
+
+.aurora span:nth-child(1) { left: -60px; top: -120px; background: var(--blob-1); }
+.aurora span:nth-child(2) { left: 38%; top: -150px; background: var(--blob-2); animation-duration: 23s, 37s; animation-delay: -7s, -11s; }
+.aurora span:nth-child(3) { right: -40px; top: -110px; background: var(--blob-3); animation-duration: 27s, 29s; animation-delay: -13s, -5s; }
+
+body.panel-open .aurora span { width: 520px; height: 420px; }
+body.panel-open .aurora span:nth-child(2) { top: 45%; }
+body.panel-open .aurora span:nth-child(3) { top: 30%; }
+
+@keyframes blob-morph {
+  0% { border-radius: 58% 42% 36% 64% / 55% 38% 62% 45%; }
+  50% { border-radius: 38% 62% 61% 39% / 42% 60% 40% 58%; }
+  100% { border-radius: 64% 36% 44% 56% / 36% 52% 48% 64%; }
+}
+
+@keyframes blob-drift {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+  50% { transform: translate(90px, 34px) rotate(40deg) scale(1.16); }
+  100% { transform: translate(-70px, 12px) rotate(-30deg) scale(0.94); }
+}
+
+/* ---------- Glas ---------- */
+
+.glass {
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--edge);
+  box-shadow: inset 0 1px 0 var(--edge), 0 10px 30px -18px var(--shadow);
+}
+
+/* ---------- Symbol-Knoepfe: die Hoverflaeche waechst aus der Mitte und rundet sich um ---------- */
+
+.icon-button {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  isolation: isolate;
+  transition: color var(--fast) ease, transform var(--medium) var(--ease-morph);
+}
+
+.icon-button::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--glass-hover);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: transform var(--medium) var(--ease-morph), opacity var(--fast) ease, border-radius var(--medium) var(--ease-morph), background-color var(--fast) ease;
+}
+
+.icon-button:hover:not(:disabled),
+.icon-button:focus-visible { color: var(--text); }
+
+.icon-button:hover:not(:disabled)::before,
+.icon-button:focus-visible::before {
+  opacity: 1;
+  transform: scale(1);
+  border-radius: 38% 62% 55% 45% / 48% 42% 58% 52%;
+}
+
+.icon-button:active:not(:disabled) { transform: scale(0.88); }
+.icon-button:active:not(:disabled)::before { border-radius: 30%; background: var(--accent-soft); }
+.icon-button:disabled { opacity: 0.35; cursor: default; }
+.icon-button:hover:not(:disabled) svg { transform: scale(1.12); }
+
+.icon-button svg,
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform var(--medium) var(--ease-morph);
+}
+
+/* ---------- Text-Knoepfe ---------- */
+
+.button {
+  position: relative;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  overflow: hidden;
+  border: 1px solid var(--edge-strong);
+  border-radius: var(--radius-m);
+  background: var(--glass);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  isolation: isolate;
+  transition: border-radius var(--medium) var(--ease-morph), transform var(--fast) ease, border-color var(--fast) ease, color var(--fast) ease;
+}
+
+/* Beim Ueberfahren fuellt eine Akzentflaeche den Knopf von unten wie eine Fluessigkeit. */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10% auto;
+  z-index: -1;
+  height: 180%;
+  border-radius: 45% 55% 0 0 / 30% 30% 0 0;
+  background: var(--accent-soft);
+  transform: translateY(100%);
+  transition: transform var(--slow) var(--ease-out), border-radius var(--slow) var(--ease-out);
+}
+
+.button:hover:not(:disabled) { border-radius: var(--radius-l); border-color: var(--accent); }
+.button:hover:not(:disabled)::before { transform: translateY(18%); border-radius: 0; }
+.button:active:not(:disabled) { transform: scale(0.96); }
+.button:disabled { opacity: 0.45; cursor: default; }
+
+.button--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.button--primary::before { background: hsl(0 0% 100% / 0.22); }
+.button--danger { border-color: var(--danger); color: var(--danger); }
+.button--danger::before { background: var(--danger-soft); }
+.button--small { min-height: 36px; padding: 0 var(--space-3); font-weight: 500; }
+
+/* ---------- Eingabefelder ---------- */
+
+.field { display: grid; gap: var(--space-1); }
+.field > span { color: var(--text-muted); font-size: var(--size-s); font-weight: 600; }
+
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--edge-strong);
+  border-radius: var(--radius-m);
+  background: var(--field);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--size-input);
+  user-select: text;
+  transition: border-color var(--fast) ease, box-shadow var(--medium) var(--ease-out), border-radius var(--medium) var(--ease-morph);
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  border-radius: var(--radius-l);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.input::placeholder { color: var(--text-muted); }
+.hint { margin: 0; color: var(--text-muted); font-size: var(--size-s); line-height: 1.5; }
+.error-text { margin: 0; color: var(--danger); font-weight: 600; }
+
+/* Runder Buchstabe als Erkennungszeichen einer Website. */
+.avatar {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+  background: hsl(var(--avatar-h, 210) 55% 46%);
+  color: hsl(0 0% 100%);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

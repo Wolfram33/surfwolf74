@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "oberflaeche",
+  "description": "Nur die eigene Oberflaeche, die Statusleiste und die Favoriten-Aufklappliste duerfen Ereignisse empfangen. Tabs mit Webseiten erhalten keine Rechte.",
+  "webviews": ["ui", "status", "menu"],
+  "permissions": ["core:event:default"]
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark" data-accent="bernstein">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SurfWolf74</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/chrome.css">
+  <link rel="stylesheet" href="css/panels.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header id="chrome" class="chrome">
+    <nav class="tabstrip" aria-label="Tabs">
+      <div id="tab-list" class="tab-list"></div>
+      <button id="tab-new" class="icon-button" type="button" title="Neuer Tab (Strg+T)" aria-label="Neuer Tab" data-icon="plus"></button>
+    </nav>
+
+    <div class="toolbar">
+      <button id="nav-back" class="icon-button" type="button" title="Zurück (Alt+Pfeil links)" aria-label="Zurück" data-icon="back"></button>
+      <button id="nav-forward" class="icon-button" type="button" title="Vorwärts (Alt+Pfeil rechts)" aria-label="Vorwärts" data-icon="forward"></button>
+      <button id="nav-reload" class="icon-button" type="button" title="Neu laden (F5)" aria-label="Neu laden" data-icon="reload"></button>
+      <button id="nav-home" class="icon-button" type="button" title="Startseite (Alt+Pos1)" aria-label="Startseite" data-icon="home"></button>
+
+      <form id="address-form" class="address-form">
+        <button id="site-info" class="site-chip" type="button" hidden></button>
+        <label class="visually-hidden" for="address">Adresse oder Suchbegriff</label>
+        <input id="address" class="address" type="text" inputmode="url" autocomplete="off"
+               autocapitalize="off" spellcheck="false"
+               placeholder="Adresse oder Suchbegriff eingeben" title="Adresse oder Suchbegriff (Strg+L)">
+        <button id="bookmark-star" class="icon-button star" type="button" title="Seite zu Favoriten hinzufügen (Strg+D)" aria-label="Seite zu Favoriten hinzufügen" data-icon="star"></button>
+      </form>
+
+      <button id="shield" class="icon-button shield" type="button" data-icon="shield"></button>
+      <button id="main-menu" class="icon-button" type="button" title="Menü" aria-label="Menü" aria-haspopup="menu" data-icon="menu"></button>
+      <p id="notice" class="notice" role="alert" hidden></p>
+    </div>
+
+    <nav id="bookmarks-bar" class="bookmarks-bar" aria-label="Favoritenleiste"></nav>
+    <div id="progress" class="progress" hidden></div>
+  </header>
+
+  <main id="panel" class="panel" hidden></main>
+  <dialog id="dialog" class="dialog"></dialog>
+  <input id="import-file" class="visually-hidden" type="file" accept=".html,.htm,.json" tabindex="-1" aria-hidden="true">
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -45,3 +45,7 @@ Desktop.ini
 
 # Nicht betriebsnotwendiges (Regel 17): bleibt lokal, nicht im Repo
 inaktiv/
+
+# Tauri-Prototyp: Build-Ausgaben und generierte Schemas
+surfwolf-tauri/target/
+surfwolf-tauri/gen/
